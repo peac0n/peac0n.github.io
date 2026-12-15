@@ -1,25 +1,64 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#000000" />
-  <meta name="description" content="A slowly rotating eight-spoked wheel of aged gray sand, above a gently wind-swept interactive desert dune." />
-  <title>Sand Wheel · Desert Motion</title>
-  <link rel="preload" href="sand-wheel.png" as="image" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Beacon — personal page.">
+  <meta name="theme-color" content="#1a1a1a">
+  <title>~/becon</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231a1a1a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='32' font-family='monospace' fill='%23a88ce9'%3E~%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://pvinis.github.io" crossorigin>
+  <link href="https://pvinis.github.io/iosevka-webfont/3.4.1/iosevka.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-<body>
-  <main class="scene" aria-label="A dark sand sculpture: an eight-spoked wheel rotating gently over a bed of interactive gray desert sand">
-    <div class="wheel-position" aria-hidden="true">
-      <div id="wheel" class="wheel">
-        <img src="sand-wheel.png"
-          alt="The exact eight-handled, eight-spoked aged-silver wheel reconstructed with dark, medium, and pale-gray grains of sand"
-          draggable="false" width="1044" height="1044" />
-      </div>
-    </div>
-    <canvas id="sand" aria-label="Gray desert sand dune. Move a mouse or finger over its surface to scatter grains gently." role="img"></canvas>
-  </main>
+<body id="home">
+  <div class="page">
+    <aside class="sidebar" aria-label="Page navigation">
+      <a href="#home" class="identity" aria-label="Beacon home">
+        <pre class="mascot" aria-hidden="true"><span id="mascot-face">ʕ •ᴥ• ʔ ~</span>
+<span id="mascot-body">U * * Uc[]</span>
+<span id="mascot-feet">  U U</span></pre>
+        <span class="site-name">~/becon</span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15.3A9 9 0 0 1 8.7 3.2a9.2 9.2 0 1 0 12.1 12.1Z" fill="currentColor"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="contents" aria-label="Table of Contents">
+        <button type="button" id="toc-toggle" class="toc-toggle" aria-controls="toc-list" aria-expanded="true">Table of Contents <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul id="toc-list"><li><a href="#about" class="toc-link">About me</a></li></ul>
+      </nav>
+    </aside>
+    <main class="main" id="main-content">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#home"><span aria-hidden="true">&gt;</span> home</a></nav>
+      <article>
+        <header class="hero">
+          <div class="path">[ ~/me/all-that-was-promised ]</div>
+          <h1>all that was promised</h1>
+          <p class="subtitle"><em>I love Microsoft, especially AD Stuff.</em></p>
+          <figure class="cover">
+            <canvas id="pixel-frame" class="pixel-frame" width="480" height="480" aria-hidden="true"></canvas>
+            <button type="button" class="cover-button" id="open-art" aria-label="Enlarge cover artwork">
+              <img src="artwork.webp" width="416" height="416" alt="Monochrome hands reaching toward a luminous flower" fetchpriority="high">
+            </button>
+          </figure>
+          <div class="metadata"><time id="current-date"></time><a class="tag" href="#about">#qaiser-alhashemi</a></div>
+        </header>
+        <section class="article-section" id="about" data-toc>
+          <h2>About me</h2>
+          <p>am gonna talk later..</p>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <span class="footer-label">--[ BEACON ]--</span><span class="footer-line" aria-hidden="true"></span>
+      <a class="footer-face" href="#home" aria-label="Back to top" id="footer-face">ʕ•ᴥ•ʔ</a>
+    </footer>
+  </div>
+  <dialog class="lightbox" id="lightbox" aria-label="Cover artwork">
+    <button type="button" id="close-art" class="close-art" aria-label="Close image">[ x ]</button>
+    <img src="artwork.webp" alt="Monochrome hands reaching toward a luminous flower">
+  </dialog>
 </body>
 </html>
